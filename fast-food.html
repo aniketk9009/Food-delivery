@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fast-food</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Popular Items -->
+<div class="popular">
+  <h3>Popular Items</h3>
+  <div class="food-grid">
+
+    <!-- Each food card with data attributes -->
+
+    <div class="food-card" data-name="Desi Polo & Bresa" data-price="250" data-img="https://static.toiimg.com/thumb/imgsize-53118,msid-122939374,width-375,height-210,resizemode-75/122939374.jpg">
+      <img src="https://static.toiimg.com/thumb/imgsize-53118,msid-122939374,width-375,height-210,resizemode-75/122939374.jpg" alt="Desi Polo & Bresa"/>
+      <h4>Desi Polo & Bresa</h4>
+      <p>₹250</p>
+      <button class="order-btn">Order</button>
+    </div>
+
+    <div class="food-card" data-name="Chicken Kashmiri" data-price="300" data-img="https://static.toiimg.com/thumb/60762912.cms?imgsize=420268&width=800&height=800">
+      <img src="https://static.toiimg.com/thumb/60762912.cms?imgsize=420268&width=800&height=800" alt="Chicken Kashmiri"/>
+      <h4>Chicken Kashmiri</h4>
+      <p>₹300</p>
+      <button class="order-btn">Order</button>
+    </div>
+
+    <div class="food-card" data-name="Cheese Burger" data-price="180" data-img="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReVJS5Sa_H5Myso3TUayY2-IPOmVwvzdWGMxQ3TOmTG7BjYYmuldXdXF38FEUxlWV-bm8&usqp=CAU">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReVJS5Sa_H5Myso3TUayY2-IPOmVwvzdWGMxQ3TOmTG7BjYYmuldXdXF38FEUxlWV-bm8&usqp=CAU" alt="Cheese Burger"/>
+      <h4>Cheese Burger</h4>
+      <p>₹180</p>
+      <button class="order-btn">Order</button>
+    </div>
+
+    <div class="food-card" data-name="Veggie Pizza" data-price="220" data-img="https://media.istockphoto.com/id/1412292873/photo/vegetable-lover-pizza...">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqUkqp1CALCjtT5_BJJgjhMhc7qHnf2IOaMQ&s" alt="Veggie Pizza"/>
+      <h4>Veggie Pizza</h4>
+      <p>₹220</p>
+      <button class="order-btn">Order</button>
+    </div>
+
+    <div class="food-card" data-name="French Fries" data-price="100" data-img="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7DoZWhTfAfpWtOf64Fhi1VuVOOiuHrpGG6A&s">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7DoZWhTfAfpWtOf64Fhi1VuVOOiuHrpGG6A&s" alt="French Fries"/>
+      <h4>French Fries</h4>
+      <p>₹100</p>
+      <button class="order-btn">Order</button>
+    </div>
+
+    <div class="food-card" data-name="Steamed Momos" data-price="120" data-img="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTrS0ivnCYvD5MnoAP32sqZKPKu60jYKlLqA&s">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTrS0ivnCYvD5MnoAP32sqZKPKu60jYKlLqA&s" alt="Steamed Momos"/>
+      <h4>Steamed Momos</h4>
+      <p>₹120</p>
+      <button class="order-btn">Order</button>
+    </div>
+
+    <div class="food-card" data-name="Pav Bhaji" data-price="140" data-img="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjxgkdfgtF0_ZgHNk2fT0eI7rrtQAMk5IPgg&s">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjxgkdfgtF0_ZgHNk2fT0eI7rrtQAMk5IPgg&s" alt="Pav Bhaji"/>
+      <h4>Pav Bhaji</h4>
+      <p>₹140</p>
+      <button class="order-btn">Order</button>
+    </div>
+aFC
+  </div>
+</div>
+
+<!-- Bottom Navigation Bar -->
+<nav class="bottom-nav">
+  <a href="home.html" class="nav-item">
+    <span>🏠</span>
+    <p>Home</p>
+  </a>
+  <a href="restaurants.html" class="nav-item">
+    <span>🍽️</span>
+    <p>Restaurants</p>
+  </a>
+  <a href="cart.html" class="nav-item">
+    <span>🛒</span>
+    <p>Cart</p>
+  </a>
+  <a href="chat.html" class="nav-item">
+    <span>💬</span>
+    <p>Chat</p>
+  </a>
+</nav>
+
+<!-- JavaScript -->
+<script>
+  if (!localStorage.getItem('cart')) {
+    localStorage.setItem('cart', JSON.stringify([]));
+  }
+
+  function addToCart(foodCard) {
+    const name = foodCard.getAttribute('data-name');
+    const price = foodCard.getAttribute('data-price');
+    const img = foodCard.getAttribute('data-img');
+
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    const existing = cart.find(item => item.name === name);
+    if (existing) {
+      alert(`${name} is already in the cart.`);
+      return;
+    }
+
+    cart.push({ name, price, img });
+    localStorage.setItem('cart', JSON.stringify(cart));
+
+    alert(`${name} added to cart!`);
+  }
+
+  document.querySelectorAll('.order-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const foodCard = this.closest('.food-card');
+      addToCart(foodCard);
+    });
+  });
+</script>
+
+</body>
+</html>

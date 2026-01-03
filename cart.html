@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Cart</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+ .cart-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px;
+  border-bottom: 1px solid #ccc;
+  animation: fadeIn 0.5s ease;
+  transition: background-color 0.3s;
+}
+
+.cart-item:hover {
+  background-color: #f7f7f7;
+}
+
+.cart-item img {
+  width: 100px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s;
+}
+
+.cart-item img:hover {
+  transform: scale(1.05);
+}
+
+.cart-item h4 {
+  margin: 0;
+  flex: 1;
+  font-size: 1rem;
+}
+
+.cart-item p {
+  margin: 0 10px;
+  font-weight: bold;
+  color: #444;
+}
+
+.remove-btn, .order-btn, .history-btn {
+  background: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.remove-btn:hover, .order-btn:hover, .history-btn:hover {
+  background: #d60000;
+  transform: scale(1.05);
+}
+
+.order-section {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.message {
+  color: green;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.loading {
+  display: none;
+  font-style: italic;
+  color: blue;
+  margin-top: 10px;
+  animation: blink 1s infinite;
+}
+
+.history {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.history-list {
+  text-align: left;
+  margin: 0 auto;
+  max-width: 600px;
+}
+
+.history-item {
+  border: 1px solid #aaa;
+  padding: 10px;
+  margin-bottom: 10px;
+  background-color: #f9f9f9;
+  border-radius: 6px;
+  animation: slideIn 0.4s ease;
+}
+
+/* ✅ Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* ✅ Mobile Responsive Design */
+@media (max-width: 600px) {
+  .cart-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cart-item img {
+    width: 100%;
+    height: auto;
+  }
+
+  .cart-item h4 {
+    font-size: 1.1rem;
+    margin-top: 8px;
+  }
+
+  .cart-item p {
+    margin: 4px 0;
+  }
+
+  .remove-btn, .order-btn, .history-btn {
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  .history-item img {
+  width: 60px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+  .history-list {
+    padding: 0 10px;
+  }
+
+}
+
+  </style>
+</head>
+<body>
+
+  <h2>🛒 My Cart</h2>
+  <div id="cart-items"></div>
+
+  <div class="order-section" id="order-section" style="display: none;">
+    <button class="order-btn" onclick="placeOrder()">Place Order</button>
+    <p class="loading" id="loading">⏳ Placing your order...</p>
+    <p id="order-message" class="message"></p>
+  </div>
+
+  <div class="history">
+    <button class="history-btn" onclick="showHistory()">📜 View Order History</button>
+    <div id="history-container" class="history-list"></div>
+  </div>
+
+<script>
+  // ✅ Load cart items from localStorage
+  function loadCart() {
+    const cartContainer = document.getElementById('cart-items');
+    const orderSection = document.getElementById('order-section');
+    const orderMessage = document.getElementById('order-message');
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    if (cart.length === 0) {
+      cartContainer.innerHTML = "<p>Your cart is empty.</p>";
+      orderSection.style.display = "none";
+      return;
+    }
+
+    cartContainer.innerHTML = "";
+    orderMessage.textContent = "";
+    orderSection.style.display = "block";
+
+    let total = 0;
+
+    cart.forEach((item, index) => {
+      total += Number(item.price);
+      const div = document.createElement('div');
+      div.className = 'cart-item';
+      div.innerHTML = `
+        <img src="${item.img || 'default.jpg'}" alt="${item.name}" onerror="this.onerror=null;this.src='default.jpg';" />
+        <h4>${item.name}</h4>
+        <p>₹${item.price}</p>
+        <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+      `;
+      cartContainer.appendChild(div);
+    });
+
+    const totalDiv = document.createElement('div');
+    totalDiv.style.textAlign = "right";
+    totalDiv.style.fontWeight = "bold";
+    totalDiv.style.marginTop = "10px";
+    totalDiv.innerHTML = `Total: ₹${total}`;
+    cartContainer.appendChild(totalDiv);
+  }
+
+  // ✅ Remove item
+  function removeItem(index) {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    cart.splice(index, 1);
+    localStorage.setItem('cart', JSON.stringify(cart));
+    loadCart();
+  }
+
+  // ✅ Place order with payment method
+  async function placeOrder() {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    if (cart.length === 0) {
+      alert("Your cart is empty.");
+      return;
+    }
+
+    // Step 1: Show payment options
+    const payment = prompt("Select Payment Method:\n1. UPI\n2. Cash on Delivery\n3. Card");
+
+    if (!payment || !["1", "2", "3"].includes(payment.trim())) {
+      alert("❌ Invalid payment method. Order cancelled.");
+      return;
+    }
+
+    const loading = document.getElementById('loading');
+    loading.style.display = "block";
+
+    try {
+      await new Promise(resolve => setTimeout(resolve, 2000)); // simulate delay
+
+      // Save to history with payment method
+      let history = JSON.parse(localStorage.getItem('orderHistory')) || [];
+      const totalAmount = cart.reduce((sum, item) => sum + Number(item.price), 0);
+
+      const paymentMode = payment === "1" ? "UPI" : payment === "2" ? "Cash on Delivery" : "Card";
+
+      history.push({
+        items: cart,
+        date: new Date().toLocaleString(),
+        total: totalAmount,
+        payment: paymentMode
+      });
+
+      localStorage.setItem('orderHistory', JSON.stringify(history));
+
+      // Clear cart
+      localStorage.removeItem('cart');
+      loadCart();
+
+      document.getElementById('order-message').textContent = `🎉 Order placed successfully with ${paymentMode}!`;
+    } catch (error) {
+      alert("Something went wrong!");
+    } finally {
+      loading.style.display = "none";
+    }
+  }
+
+  // ✅ Show order history with images & totals
+  function showHistory() {
+    const historyContainer = document.getElementById('history-container');
+    let history = JSON.parse(localStorage.getItem('orderHistory')) || [];
+
+    if (history.length === 0) {
+      historyContainer.innerHTML = "<p>No order history available.</p>";
+      return;
+    }
+
+    historyContainer.innerHTML = "";
+
+    history.forEach((order, i) => {
+      const div = document.createElement('div');
+      div.className = 'history-item';
+
+      const itemsHtml = order.items.map(item => `
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+          <img src="${item.img || 'default.jpg'}" alt="${item.name}" onerror="this.onerror=null;this.src='default.jpg';" style="width: 60px; height: 50px; object-fit: cover; border-radius: 4px;">
+          <span>${item.name} - ₹${item.price}</span>
+        </div>
+      `).join("");
+
+      div.innerHTML = `
+        <p><strong>Order ${i + 1}</strong> - ${order.date}</p>
+        ${itemsHtml}
+        <p><strong>Total:</strong> ₹${order.total}</p>
+        <p><strong>Payment:</strong> ${order.payment}</p>
+      `;
+      historyContainer.appendChild(div);
+    });
+  }
+
+  // ✅ Initial load
+  loadCart();
+</script>
+
+</body>
+</html>

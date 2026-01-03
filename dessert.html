@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dessert</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    
+   <!-- Dessert Items -->
+<div class="food-grid">
+  <div class="food-card" data-name="Gulab Jamun" data-price="90">
+    <img src="https://i0.wp.com/www.chitrasfoodbook.com/wp-content/uploads/2016/10/gulab-jamun-using-mix.jpg?w=1200&ssl=1" alt="Gulab Jamun"/>
+    <h4>Gulab Jamun</h4>
+    <p>₹90</p>
+    <button class="order-btn">Order</button>
+  </div>
+  <div class="food-card" data-name="Rasgulla" data-price="100">
+    <img src="https://www.hindustantimes.com/ht-img/img/2023/02/19/550x309/rasgulla_2_1674564158220_1676783909525_1676783909525.jpg" alt="Rasgulla"/>
+    <h4>Rasgulla</h4>
+    <p>₹100</p>
+    <button class="order-btn">Order</button>
+  </div>
+  <div class="food-card" data-name="Vanilla Ice Cream" data-price="120">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTV5O4Roo4MDrE_EGsXnbRVN8WAbJJzCs7prA&s" alt="Ice Cream"/>
+    <h4>Vanilla Ice Cream</h4>
+    <p>₹120</p>
+    <button class="order-btn">Order</button>
+  </div>
+  <div class="food-card" data-name="Rice Kheer" data-price="110">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShZ3J4xdUmPIkWomf_iilHrgJklMMLGOULPQ&s" alt="Kheer"/>
+    <h4>Rice Kheer</h4>
+    <p>₹110</p>
+    <button class="order-btn">Order</button>
+  </div>
+  <div class="food-card" data-name="Motichoor Ladoo" data-price="80">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzoikh_76YrEHR17CtuRWL0ABXARWBFQeTVQ&s" alt="Motichoor Ladoo"/>
+    <h4>Motichoor Ladoo</h4>
+    <p>₹80</p>
+    <button class="order-btn">Order</button>
+  </div>
+</div>
+
+<!-- Bottom Navigation Bar -->
+<nav class="bottom-nav">
+  <a href="home.html" class="nav-item">
+    <span>🏠</span>
+    <p>Home</p>
+  </a>
+  <a href="restaurants.html" class="nav-item">
+    <span>🍽️</span>
+    <p>Restaurants</p>
+  </a>
+  <a href="cart.html" class="nav-item">
+    <span>🛒</span>
+    <p>Cart</p>
+  </a>
+  <a href="chat.html" class="nav-item">
+    <span>💬</span>
+    <p>Chat</p>
+  </a>
+</nav>
+
+<!-- JavaScript for Cart -->
+<script>
+  const buttons = document.querySelectorAll('.order-btn');
+
+  buttons.forEach(button => {
+    button.addEventListener('click', () => {
+      const card = button.parentElement;
+      const name = card.getAttribute('data-name');
+      const price = parseInt(card.getAttribute('data-price'));
+
+      // Get existing cart or initialize
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+      // Check if item already in cart
+      const existingItem = cart.find(item => item.name === name);
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({ name, price, quantity: 1 });
+      }
+
+      // Save cart back to localStorage
+      localStorage.setItem('cart', JSON.stringify(cart));
+      alert(`${name} added to cart!`);
+    });
+  });
+</script>
+
+</body>
+</html>

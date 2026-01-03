@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Delight Food App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* Reset & Font */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      height: 100%;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Splash Section */
+    .splash {
+      background: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80') no-repeat center center/cover;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .overlay {
+      background-color: rgba(0, 0, 0, 0.6);
+      padding: 40px 20px;
+      text-align: center;
+      color: #fff;
+      border-radius: 15px;
+      max-width: 90%;
+    }
+
+    .overlay h1 {
+      font-size: 28px;
+      margin-bottom: 15px;
+      line-height: 1.4;
+    }
+
+    .overlay p {
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 25px;
+      background-color: #ff3d3d; /* red */
+      color: white;
+      border: none;
+      border-radius: 25px;
+      text-decoration: none;
+      font-size: 14px;
+      transition: background 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #d32f2f;
+    }
+
+    /* Responsive text for smaller screens */
+    @media screen and (max-width: 480px) {
+      .overlay h1 {
+        font-size: 22px;
+      }
+
+      .overlay p {
+        font-size: 13px;
+      }
+
+      .btn {
+        font-size: 13px;
+        padding: 10px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Splash / Welcome -->
+  <section class="splash">
+    <div class="overlay">
+      <h1>Delight in Every Bite,<br>Delivered Fast</h1>
+      <p>Fast delivery, fresh flavors—every bite is a delight at your doorstep. Enjoy your delicious meal.</p>
+      <a href="home.html" class="btn">Get Started</a>
+    </div>
+  </section>
+
+</body>
+</html>

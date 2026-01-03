@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desi food</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Popular Items -->
+<div class="popular">
+  <h3>Popular Items</h3>
+  <div class="food-grid">
+
+    <!-- Each food card with data attributes -->
+
+    <div class="food-card" data-name="Zunka Bhakri" data-price="120">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmvU6R4LpnGEYGGJeHr-kEAcyJLZhPoJm5Rw&s" alt="Zunka Bhakri"/>
+      <h4>Zunka Bhakri</h4>
+      <p>₹120</p>
+      <button class="order-btn">Order</button>
+    </div>
+
+    <div class="food-card" data-name="Bharli Vangi" data-price="70">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQszE5UYLoDcHdqkN4ir61i8EnzssQPGWMC9Q&s" alt="Bharli Vangi"/>
+      <h4>Bharli Vangi</h4>
+      <p>₹70</p>
+      <button class="order-btn">Order</button>
+    </div>
+
+    <div class="food-card" data-name="Pithla Bhakri" data-price="110">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3Y3m78tb2NEMrwmbr-IcN0HK3eVeKOryW1w&s" alt="Pithla Bhakri"/>
+      <h4>Pithla Bhakri</h4>
+      <p>₹110</p>
+      <button class="order-btn">Order</button>
+    </div>
+
+    <div class="food-card" data-name="Matki Usal" data-price="120">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwhlYawGrZ2X4K0TzKA8avwRTJpwexbdvQEw&s" alt="Matki Usal"/>
+      <h4>Matki Usal</h4>
+      <p>₹120</p>
+      <button class="order-btn">Order</button>
+    </div>
+
+    <div class="food-card" data-name="Puran Poli" data-price="60">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJl1SPRvY1GsO4n1Xi1NBr5r0Xd7UgIB3Skg&s" alt="Puran Poli"/>
+      <h4>Puran Poli</h4>
+      <p>₹60</p>
+      <button class="order-btn">Order</button>
+    </div>
+
+    <div class="food-card" data-name="Bajra Bhakri" data-price="50">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMquma2aPY9lzvjfR2Z29KWGeER468XsVtvA&s" alt="Bajra Bhakri"/>
+      <h4>Bajra Bhakri</h4>
+      <p>₹50</p>
+      <button class="order-btn">Order</button>
+    </div>
+
+    <div class="food-card" data-name="Amti" data-price="140">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFNkAdFRR9qrJl2smbRlvjwBvIKy7uBvh9pg&s" alt="Amti"/>
+      <h4>Amti</h4>
+      <p>₹140</p>
+      <button class="order-btn">Order</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- Bottom Navigation Bar -->
+<nav class="bottom-nav">
+  <a href="home.html" class="nav-item">
+    <span>🏠</span>
+    <p>Home</p>
+  </a>
+  <a href="restaurants.html" class="nav-item">
+    <span>🍽️</span>
+    <p>Restaurants</p>
+  </a>
+  <a href="cart.html" class="nav-item">
+    <span>🛒</span>
+    <p>Cart</p>
+  </a>
+  <a href="chat.html" class="nav-item">
+    <span>💬</span>
+    <p>Chat</p>
+  </a>
+</nav>
+
+<!-- ✅ JavaScript -->
+<script>
+  // सगळ्या "Order" बटनांवर click event लावतो
+  const orderButtons = document.querySelectorAll('.order-btn');
+
+  orderButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const foodCard = button.closest('.food-card');
+      const name = foodCard.getAttribute('data-name');
+      const price = parseInt(foodCard.getAttribute('data-price'));
+
+      const item = { name, price };
+
+      // जुना cart आणा किंवा नवीन तयार करा
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+      // cart मध्ये add करा
+      cart.push(item);
+      localStorage.setItem('cart', JSON.stringify(cart));
+
+      alert(name + " added to cart!");
+    });
+  });
+</script>
+
+</body>
+</html>

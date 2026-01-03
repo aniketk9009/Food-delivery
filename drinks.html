@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cold drinks</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    
+ <!-- Cold Drinks Items -->
+<div class="popular">
+  <h3 style="padding-left: 16px;">Popular Cold Drinks</h3>
+  <div class="food-grid">
+
+    <div class="food-card" data-name="Coca Cola" data-price="40">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTV2F_1BLidvewrk6gM2R6XRWHYghf6Im0kG00nB6e8R8pTdyJSUZ_Ka8rxKZERYaVmbl8&usqp=CAU" alt="Coca Cola">
+      <h4>Coca Cola</h4>
+      <p>₹40</p>
+      <button class="order-btn">Order</button>
+    </div>
+
+    <div class="food-card" data-name="Pepsi" data-price="40">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzHa20e2RF55X5Ee20zS8jxMGFRrysrB7NaA&s" alt="Pepsi">
+      <h4>Pepsi</h4>
+      <p>₹40</p>
+      <button class="order-btn">Order</button>
+    </div>
+
+    <div class="food-card" data-name="Sprite" data-price="35">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5tt9A-ity-NDHfkQ_RRoBKHzAIfZa3GR-dA&s" alt="Sprite">
+      <h4>Sprite</h4>
+      <p>₹35</p>
+      <button class="order-btn">Order</button>
+    </div>
+
+    <div class="food-card" data-name="Fanta" data-price="35">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOUqkCImNTAdHKn8Uslac8OvBbx_QYnpTfcqrQf7PHu2mCZ6_oT1liwyDvmbO-mYGota4&usqp=CAU" alt="Fanta">
+      <h4>Fanta</h4>
+      <p>₹35</p>
+      <button class="order-btn">Order</button>
+    </div>
+
+    <div class="food-card" data-name="Limca" data-price="30">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkJfIz3uAk8I3LUkCOBqYbxLrzMKS3EM37rQ&s" alt="Limca">
+      <h4>Limca</h4>
+      <p>₹30</p>
+      <button class="order-btn">Order</button>
+    </div>
+
+    <div class="food-card" data-name="Sting" data-price="20">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhwH3dINTZMOgeXS7DqHBFME-UitNRbFKZhA&s" alt="Sting">
+      <h4>Sting</h4>
+      <p>₹20</p>
+      <button class="order-btn">Order</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- Bottom Navigation Bar -->
+<nav class="bottom-nav">
+  <a href="home.html" class="nav-item">
+    <span>🏠</span>
+    <p>Home</p>
+  </a>
+  <a href="restaurants.html" class="nav-item">
+    <span>🍽️</span>
+    <p>Restaurants</p>
+  </a>
+  <a href="cart.html" class="nav-item">
+    <span>🛒</span>
+    <p>Cart</p>
+  </a>
+  <a href="chat.html" class="nav-item">
+    <span>💬</span>
+    <p>Chat</p>
+  </a>
+</nav>
+
+<!-- JavaScript for Add to Cart -->
+<script>
+  const buttons = document.querySelectorAll('.order-btn');
+
+  buttons.forEach(button => {
+    button.addEventListener('click', () => {
+      const card = button.parentElement;
+      const name = card.getAttribute('data-name');
+      const price = parseInt(card.getAttribute('data-price'));
+
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+      const existingItem = cart.find(item => item.name === name);
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({ name, price, quantity: 1 });
+      }
+
+      localStorage.setItem('cart', JSON.stringify(cart));
+      alert(`${name} added to cart!`);
+    });
+  });
+</script>
+
+</body>
+</html>
